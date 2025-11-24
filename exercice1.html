@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fenêtre et Style</title>
+    <style>
+        /* Définition d'une variable CSS personnalisée */
+        :root {
+            --couleur-primaire: blue; /* Variable CSS initiale définie sur bleu */
+        }
+
+        /* Application de la variable CSS au paragraphe */
+        #paragraphe-style {
+            background-color: var(--couleur-primaire); /* Utilisation de la variable pour la couleur de fond */
+            color: white; /* Couleur du texte pour meilleur contraste */
+            padding: 20px; /* Espacement interne */
+            border-radius: 5px; /* Coins arrondis */
+        }
+    </style>
+</head>
+<body>
+    <!-- Paragraphe qui utilisera la variable CSS -->
+    <p id="paragraphe-style">Ce paragraphe change de couleur grâce aux variables CSS et JavaScript.</p>
+    
+    <!-- Bouton pour déclencher les changements -->
+    <button id="btn-changer-couleur">Changer la couleur</button>
+
+    <script>
+        // Récupération du bouton par son ID
+        const bouton = document.getElementById('btn-changer-couleur');
+        
+        // Ajout d'un écouteur d'événement sur le clic du bouton
+        bouton.addEventListener('click', function() {
+            // PARTIE A - BOM : Affichage des dimensions de la fenêtre
+            // Récupération de la largeur intérieure de la fenêtre
+            const largeur = window.innerWidth;
+            // Récupération de la hauteur intérieure de la fenêtre
+            const hauteur = window.innerHeight;
+            // Affichage dans une boîte de dialogue
+            alert(`Dimensions de la fenêtre : ${largeur}px x ${hauteur}px`);
+            
+            // PARTIE B - Modification de la variable CSS
+            // Récupération de l'élément racine (html) du document
+            const racine = document.documentElement;
+            // Modification de la variable CSS --couleur-primaire
+            racine.style.setProperty('--couleur-primaire', 'red');
+            // setProperty() permet de modifier une propriété CSS directement via JavaScript
+        });
+    </script>
+</body>
+</html>
